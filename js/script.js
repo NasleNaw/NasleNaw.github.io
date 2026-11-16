@@ -269,7 +269,6 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 nextSlide();
             }
-
             scheduleNext(MANUAL_DELAY);
         },
         { passive: true }
@@ -483,3 +482,68 @@ if ("IntersectionObserver" in window) {
         number.textContent = Number(number.dataset.target).toLocaleString("en-US");
     });
 }
+// Copy
+document.addEventListener("click", async (e) => {
+    const button = e.target.closest(".copy-btn");
+
+    if (!button) return;
+
+    const text = button.dataset.copy;
+
+    try {
+        await navigator.clipboard.writeText(text);
+
+        const originalText = button.textContent;
+        button.textContent = "کپی شد ✓";
+        button.style.borderRadius="9px";
+        button.style.color="white";
+        button.style.fontFamily="estedad";
+        setTimeout(() => {
+            button.textContent = originalText;
+        }, 1800);
+
+    } catch (error) {
+        button.textContent = "خطا در کپی";
+        button.style.borderRadius="9px";
+        button.style.color="white";
+        button.style.fontFamily="estedad";
+
+        setTimeout(() => {
+            button.textContent = "کپی";
+            button.style.color="white";
+            button.style.fontFamily="estedad";
+        }, 1800);
+    }
+});
+// ==============================  faq ==================================
+// ==================================
+// === Animation Icons ==============
+// ==================================
+lottie.loadAnimation({
+    container: document.getElementById("education-animation"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "../assets/icon/doodle-black-35-pencil-hover-circle.json"
+});
+lottie.loadAnimation({
+    container: document.getElementById("book-animation"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "../assets/icon/doodle-outline-112-book-bookmark-hover-pinch.json"
+});
+lottie.loadAnimation({
+    container: document.getElementById("facebook-animation"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "../assets/icon/wired-outline-2540-logo-facebook-hover-roll.json"
+});
+lottie.loadAnimation({
+    container: document.getElementById("click-animation"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "../assets/icon/click.json"
+});
