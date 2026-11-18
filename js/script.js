@@ -547,3 +547,24 @@ lottie.loadAnimation({
     autoplay: true,
     path: "../assets/icon/click.json"
 });
+lottie.loadAnimation({
+    container: document.getElementById("load-animation"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "../assets/icon/Pie Loader Animation.json"
+});
+// Share Nasle Naw
+const shareBtn = document.getElementById("shareBtn");
+shareBtn.addEventListener("click", async () => {
+    const shareData = {
+        title: "لیسه عالی نسل نو",
+        text: "با وب‌سایت رسمی مکتب نسل نو آشنا شوید:",
+        url: "https://aethercom.github.io/NasleNaw/"
+    };
+    try {
+        await navigator.share(shareData);
+    } catch (error) {
+        console.log("اشتراک‌گذاری لغو شد یا با خطا مواجه شد:", error);
+    }
+});
