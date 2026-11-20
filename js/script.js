@@ -520,13 +520,6 @@ document.addEventListener("click", async (e) => {
 // === Animation Icons ==============
 // ==================================
 lottie.loadAnimation({
-    container: document.getElementById("education-animation"),
-    renderer: "svg",
-    loop: true,
-    autoplay: true,
-    path: "../assets/icon/doodle-black-35-pencil-hover-circle.json"
-});
-lottie.loadAnimation({
     container: document.getElementById("book-animation"),
     renderer: "svg",
     loop: true,
@@ -541,26 +534,20 @@ lottie.loadAnimation({
     path: "../assets/icon/wired-outline-2540-logo-facebook-hover-roll.json"
 });
 lottie.loadAnimation({
-    container: document.getElementById("click-animation"),
-    renderer: "svg",
-    loop: true,
-    autoplay: true,
-    path: "../assets/icon/click.json"
-});
-lottie.loadAnimation({
     container: document.getElementById("load-animation"),
     renderer: "svg",
     loop: true,
     autoplay: true,
     path: "../assets/icon/Pie Loader Animation.json"
 });
+
 // Share Nasle Naw
 const shareBtn = document.getElementById("shareBtn");
 shareBtn.addEventListener("click", async () => {
     const shareData = {
         title: "لیسه عالی نسل نو",
         text: "با وب‌سایت رسمی مکتب نسل نو آشنا شوید:",
-        url: "https://aethercom.github.io/NasleNaw/"
+        url: "https://NasleNaw.github.io/"
     };
     try {
         await navigator.share(shareData);
