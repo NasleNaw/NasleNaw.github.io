@@ -7245,7 +7245,9 @@ hr {
 }
 
 .rate-container {
-    display: block;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
     width: min(1080px, calc(100% - 32px));
     max-width: 1080px;
     margin: 30px auto;
@@ -7260,14 +7262,11 @@ hr {
     box-sizing: border-box;
 }
 
-.rate + .rate {
-    margin-top: 20px;
-}
-
 .rate-vip {
-    margin: 20px auto 0;
-    width: 93%;
-    max-width: 93%;
+    display: block;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
 }
 
 .rate-txt {
@@ -7359,13 +7358,18 @@ hr {
 @media (max-width: 768px) {
 
     .rate-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
         width: calc(100% - 30px);
         margin: 22px auto;
     }
 
     .rate,
     .rate-vip {
+        display: block;
         width: 100%;
+        max-width: 100%;
         padding: 10px 0;
     }
 
