@@ -2820,7 +2820,7 @@ header {
     text-align: justify;
     color: var(--tx-sec);
     font-style: italic;
-    font-family: vazir, sans-serif;
+    font-family: vazirmatn, sans-serif;
     height: 63%;
 }
 .rate-info {
@@ -3116,7 +3116,7 @@ header {
 @media (max-width: 600px) {
     .gallery-body h1 {
         font-size: 21px;
-        margin: 5px 10px -10px;
+        margin: 5px 10px;
     }
 
     .gallery {
@@ -7245,7 +7245,9 @@ hr {
 }
 
 .rate-container {
-    display: block;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
     width: min(1080px, calc(100% - 32px));
     max-width: 1080px;
     margin: 30px auto;
@@ -7260,14 +7262,11 @@ hr {
     box-sizing: border-box;
 }
 
-.rate + .rate {
-    margin-top: 20px;
-}
-
 .rate-vip {
-    margin: 20px auto 0;
-    width: 93%;
-    max-width: 93%;
+    display: block;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
 }
 
 .rate-txt {
@@ -7359,13 +7358,18 @@ hr {
 @media (max-width: 768px) {
 
     .rate-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
         width: calc(100% - 30px);
         margin: 22px auto;
     }
 
     .rate,
     .rate-vip {
+        display: block;
         width: 100%;
+        max-width: 100%;
         padding: 10px 0;
     }
 
@@ -7461,4 +7465,176 @@ hr {
         font-size: 14px;
     }
 }
+/* =========================================
+   NEWS CMS — METADATA & CARDS
+========================================= */
+
+.naslenaw-home .news-metadata {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.naslenaw-home .news-metadata time {
+    color: var(--nn-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.naslenaw-home .news-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+    padding: 4px 9px;
+
+    border-radius: 7px;
+
+    background: var(--gr);
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 650;
+
+    white-space: nowrap;
+}
+
+.naslenaw-home .news-txt {
+    min-width: 0;
+    flex: 1;
+}
+
+.naslenaw-home .news-txt h2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+
+    margin-bottom: 8px;
+
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.naslenaw-home .news-txt p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+
+    min-height: 0;
+    margin: 0;
+
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.naslenaw-home .news-a[aria-disabled="true"] {
+    opacity: .45;
+    pointer-events: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .naslenaw-home .news-metadata {
+        gap: 6px;
+    }
+
+    .naslenaw-home .news-badge {
+        padding: 4px 7px;
+        font-size: 9px;
+    }
+
+    .naslenaw-home .news-metadata time {
+        font-size: 11px;
+    }
+
+}
+/* =========================================
+   NEWS METADATA & BADGES
+========================================= */
+
+.news-metadata {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+    direction: rtl;
+}
+
+.news-metadata time {
+    color: var(--tx-sec);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.news-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 3px 9px;
+
+    border: 1px solid var(--gr);
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--gr);
+
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.news-txt h2 {
+    color: var(--bg-d);
+    font-size: 17px;
+    line-height: 1.7;
+    padding-top: 5px;
+}
+
+.news-txt p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    color: var(--bg-d);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 576px) {
+    .news-metadata {
+        gap: 5px;
+    }
+
+    .news-metadata time {
+        font-size: 11px;
+    }
+
+    .news-badge {
+        font-size: 9px;
+        padding: 3px 7px;
+    }
+
+    .news-txt h2 {
+        font-size: 15px;
+    }
+
+    .news-txt p {
+        font-size: 12px;
+    }
 }

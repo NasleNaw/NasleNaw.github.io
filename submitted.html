@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#176b57">
+    <meta name="theme-color" content="#08203a">
     <meta name="color-scheme" content="light">
     <meta name="robots" content="noindex, follow">
     <title>ارسال موفق | لیسه عالی نسل نو</title>
@@ -114,6 +114,8 @@
             border-radius: 27px;
             box-shadow: 0 24px 70px rgba(8, 32, 58, .09),
                         0 2px 10px rgba(8, 32, 58, .035);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
         }
 
         .card::before {
@@ -124,6 +126,7 @@
             left: 12%;
             height: 3px;
             border-radius: 0 0 10px 10px;
+            background: linear-gradient(90deg, transparent, var(--green), #087fa0, transparent);
         }
 
         .success-icon {
@@ -261,6 +264,12 @@
 <body>
     <main class="page">
         <a class="brand" href="index.html" aria-label="صفحه اصلی لیسه عالی نسل نو">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 17.5 12 5l8 12.5M7.5 13h9" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
             <span>لیسه عالی نسل نو</span>
         </a>
 
@@ -273,10 +282,17 @@
                             stroke-opacity=".24" stroke-width="1.5"/>
                 </svg>
             </div>
+
+            <p class="eyebrow">NASLE NAW · CONFIRMATION</p>
             <h1 id="page-title">درخواست شما با موفقیت ارسال شد</h1>
             <p class="description">
-                ایمیل شما به اداره لیسه عالی نسل نو با موفقیت ارسال شد. اگر تا 24 ساعت آینده پاسخی دریافت نکردید, صندوق "هرزنامه" یا "اسپم" خود را بررسی کنید.
+                از این‌که لیسه عالی نسل نو را برای ارتباط و ارائه درخواست خود انتخاب کرده‌اید، سپاسگزاریم.
+                اطلاعات شما با موفقیت دریافت شد و در صورت نیاز، همکاران ما با شما تماس خواهند گرفت.
             </p>
+
+            <div class="notice">
+                لطفاً برای دریافت پاسخ، صندوق ورودی ایمیل خود را نیز بررسی نمایید.
+            </div>
 
             <div class="actions">
                 <a class="home-button" href="index.html">
