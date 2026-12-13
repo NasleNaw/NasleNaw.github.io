@@ -1,1 +1,185 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود به پرتال | نسل نو</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #080f1c;
+      color: #f1f5f9;
+      font-family: Tahoma, sans-serif;
+      padding: 20px;
+    }
+
+    .login {
+      width: 100%;
+      max-width: 390px;
+      padding: 32px;
+      border: 1px solid #26364b;
+      border-radius: 18px;
+      background: #111c2d;
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; }
+    p { color: #9aabc0; font-size: 13px; line-height: 1.8; }
+
+    label {
+      display: block;
+      margin: 20px 0 8px;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #34445b;
+      border-radius: 9px;
+      background: #0b1422;
+      color: white;
+      outline: none;
+      direction: ltr;
+    }
+
+    input:focus { border-color: #01b982; }
+
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 13px;
+      border: 0;
+      border-radius: 9px;
+      background: #01b982;
+      color: #06150f;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; cursor: wait; }
+
+    #message {
+      min-height: 24px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="login">
+    <h1>پرتال دانش‌آموزی نسل نو</h1>
+    <p>برای ورود، اطلاعات حساب کاربری خود را وارد کنید.</p>
+
+    <form id="loginForm">
+      <label for="email">ایمیل</label>
+      <input id="email" type="email" autocomplete="username" required>
+
+      <label for="password">رمز عبور</label>
+      <input id="password" type="password"
+             autocomplete="current-password" required>
+
+      <button id="loginButton" type="submit">ورود به پرتال</button>
+      <div id="message" role="alert"></div>
+    </form>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+    import { getAuth, signInWithEmailAndPassword } from
+      "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+    import { getFirestore, doc, getDoc } from
+      "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCn04WV7TBYftjKfBbmQX6f9XcGkNg8_FQ",
+      authDomain: "naslenaw-students-portal.firebaseapp.com",
+      projectId: "naslenaw-students-portal",
+      storageBucket: "naslenaw-students-portal.firebasestorage.app",
+      messagingSenderId: "411454982427",
+      appId: "1:411454982427:web:265e190b1135b0effd2bbe"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      button.disabled = true;
+      message.style.color = "#9aabc0";
+      message.textContent = "در حال بررسی اطلاعات...";
+
+      try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const result = await signInWithEmailAndPassword(
+          auth, email, password
+        );
+
+        const userRef = doc(db, "users", result.user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          throw new Error("اطلاعات حساب در پرتال پیدا نشد.");
+        }
+
+        const userData = userSnap.data();
+
+        if (userData.status !== "active") {
+          throw new Error("حساب کاربری شما غیرفعال است.");
+        }
+
+        const destinations = {
+          principal: "principal",
+          manager: "manager",
+          head_teacher: "head-teacher",
+          teacher: "teacher",
+          student: "student"
+        };
+
+        const destination = destinations[userData.role];
+
+        if (!destination) {
+          throw new Error("نقش حساب کاربری معتبر نیست.");
+        }
+
+        window.location.href =
+          `dashboard/${destination}.html`;
+
+      } catch (error) {
+        if (auth.currentUser) {
+          await auth.signOut();
+        }
+
+        message.style.color = "#fca5a5";
+        message.textContent =
+          error.code === "auth/invalid-credential"
+            ? "ایمیل یا رمز عبور اشتباه است."
+            : error.code === "permission-denied"
+            ? "دسترسی به اطلاعات حساب مجاز نیست."
+            : error.message || "ورود ناموفق بود.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
