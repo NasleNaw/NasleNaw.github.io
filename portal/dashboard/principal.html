@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیر | نسل نو</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080f1c;
+      color: #f1f5f9;
+      font-family: Tahoma, sans-serif;
+    }
+
+    header {
+      padding: 22px;
+      background: #111c2d;
+      border-bottom: 1px solid #26364b;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+
+    .card {
+      padding: 25px;
+      border: 1px solid #26364b;
+      border-radius: 14px;
+      background: #111c2d;
+    }
+
+    h1 { font-size: 22px; }
+    p { color: #9aabc0; line-height: 2; }
+
+    button {
+      padding: 11px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #01b982;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <strong>نسل نو | مدیریت مدرسه</strong>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>پنل مدیر اصلی</h1>
+      <p id="welcome">در حال بررسی حساب کاربری...</p>
+      <button id="logout">خروج از حساب</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+    import { getAuth, onAuthStateChanged, signOut } from
+      "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+    import { getFirestore, doc, getDoc } from
+      "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCn04WV7TBYftjKfBbmQX6f9XcGkNg8_FQ",
+      authDomain: "naslenaw-students-portal.firebaseapp.com",
+      projectId: "naslenaw-students-portal",
+      storageBucket: "naslenaw-students-portal.firebasestorage.app",
+      messagingSenderId: "411454982427",
+      appId: "1:411454982427:web:265e190b1135b0effd2bbe"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        location.replace("../index.html");
+        return;
+      }
+
+      try {
+        const snapshot = await getDoc(doc(db, "users", user.uid));
+
+        if (!snapshot.exists() ||
+            snapshot.data().role !== "principal" ||
+            snapshot.data().status !== "active") {
+          await signOut(auth);
+          location.replace("../index.html");
+          return;
+        }
+
+        document.getElementById("welcome").textContent =
+          `خوش آمدید، ${snapshot.data().displayName}`;
+      } catch (error) {
+        document.getElementById("welcome").textContent =
+          "دریافت اطلاعات حساب ناموفق بود.";
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", async () => {
+      await signOut(auth);
+      location.replace("../index.html");
+    });
+  </script>
+
+</body>
+</html>
