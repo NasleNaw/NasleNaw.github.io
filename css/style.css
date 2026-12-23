@@ -110,6 +110,9 @@ hr {
     background-color: var(--gr);
     color: #fff;
 }
+#year {
+    margin: 0 -15px;
+}
 /*  ===============================================
         Site Body
     ===============================================*/
@@ -127,7 +130,7 @@ header {
     width: 100%;
     background: #fff;
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    padding: 0 10px;
+    padding: 0 20px;
     min-height: 76px;
     margin-inline: auto;
     align-items: center;
@@ -311,7 +314,7 @@ header {
     }
     .nav-link {
         width: 100%;
-        box-sizing: border-box;
+         
         padding: 13px 12px;
         border-radius: 8px;
         font-size: 14px;
@@ -1201,16 +1204,6 @@ header {
     font-size: 13px;
     text-align: left;
 }
-.news-txt h1 {
-    color: var(--bg-d);
-    font-size: 17px;
-    padding-top: 5px;
-}
-.news-txt p {
-    color: var(--bg-d);
-    font-size: 16px;
-    padding-top: 7px;
-}
 .news-a {
     text-align: center;
     background-color: var(--gr);
@@ -1222,6 +1215,51 @@ header {
     text-decoration: none;
     transform: translateY(0);
     transition: all .3s ease;
+}.news-metadata {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+    direction: rtl;
+}
+.news-metadata time {
+    color: var(--tx-sec);
+    font-size: 12px;
+    white-space: nowrap;
+}
+.news-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 3px 9px;
+
+    border: 1px solid var(--gr);
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--gr);
+
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.news-txt h2 {
+    color: var(--bg-d);
+    font-size: 17px;
+    line-height: 1.7;
+    padding-top: 5px;
+}
+.news-txt p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    color: var(--bg-d);
+    font-size: 14px;
+    line-height: 1.8;
 }
 .news-a:hover {
     box-shadow: 1px 0 20px var(--gr-bg);
@@ -1316,23 +1354,32 @@ header {
         height: 43%;
         padding: 10px 12px;
     }
-
     .news-txt time {
         font-size: 11px;
     }
-
     .news-txt h1 {
         font-size: 15px;
     }
-
-    .news-txt p {
-        font-size: 13px;
-    }
-
     .news-a {
         font-size: 13px;
         padding: 3px 9px;
         margin: auto auto 12px 12px;
+    }
+    .news-metadata {
+        gap: 5px;
+    }
+    .news-metadata time {
+        font-size: 11px;
+    }
+    .news-badge {
+        font-size: 9px;
+        padding: 3px 7px;
+    }
+    .news-txt h2 {
+        font-size: 15px;
+    }
+    .news-txt p {
+        font-size: 12px;
     }
 }
 
@@ -1823,8 +1870,8 @@ header {
         width: 95%;
         gap: 10px;
         margin: 45px auto -30px;
+        border: none;
     }
-
     .darbareNasleNaw button {
         width: 220px;
         max-width: 90%;
@@ -1950,8 +1997,9 @@ header {
     border-top-left-radius: 25px;
     border-bottom-left-radius: 25px;
     border: 1px solid var(--gr-bg);
-    padding: 20px 60px;
+    padding: 60px 70px;
     font-size: 20px;
+    line-height: 35px;
     text-align: justify;
     border-right: 4px solid var(--gr-bg);
     width: 700px;
@@ -2378,7 +2426,7 @@ header {
     right: 0;
     width: 100%;
     padding: 25px 12px 12px;
-    box-sizing: border-box;
+     
     color: white;
     font-size: 14px;
     font-weight: 600;
@@ -2625,14 +2673,14 @@ header {
     .dastavad {
         width: calc(100% - 24px);
         max-width: 100%;
-        box-sizing: border-box;
+         
     }
 
     .aksha-qatar {
         width: 100%;
         height: 185px;
         overflow: hidden;
-        box-sizing: border-box;
+         
     }
 
     .aksha-track,
@@ -2654,7 +2702,7 @@ header {
         width: 220px !important;
         height: 155px !important;
         min-width: 220px;
-        box-sizing: border-box;
+         
         overflow: hidden;
         padding: 0;
     }
@@ -2669,7 +2717,7 @@ header {
         min-height: 100%;
         object-fit: cover;
         object-position: center;
-        box-sizing: border-box;
+         
     }
     .aksha-item span {
         font-size: 8px;
@@ -2774,25 +2822,10 @@ header {
     transition: all .2s ease;
     padding: 10px 0;
 }
-.rate-vip {
-    background-color: #fff;
-    width: 1080px;
-    height: auto;
-    margin: 0 auto;
-    border: 1px solid var(--gr-bg);
-    border-radius: 20px;
-    overflow: hidden;
-    transform: translateY(0);
-    box-shadow: none;
-    transition: all .2s ease;
-    padding: 10px 0;
+.rate:last-child {
+    grid-column: 1/-1;
 }
 .rate:hover {
-    transform: translateY(-5px);
-    box-shadow: 1px 0 50px var(--gr-bg);
-    transition: all .2s ease;
-}
-.rate-vip:hover {
     transform: translateY(-5px);
     box-shadow: 1px 0 50px var(--gr-bg);
     transition: all .2s ease;
@@ -3499,22 +3532,11 @@ header {
   /* ========================================
    Contact Section - Responsive Design
 ======================================== */
-
-/* Global Responsive Fix */
-.contact,
-.contact-panel,
-.contactus1,
-.contactus2,
-.tamaas-begirid {
-    box-sizing: border-box;
-}
-
 /* Large Screens */
 @media (min-width: 1200px) {
     .contact {
         width: min(1080px, 94%);
     }
-
     .contact-panel {
         width: 100%;
     }
@@ -3525,53 +3547,43 @@ header {
     .contact {
         width: 94%;
     }
-
     .contact-panel {
         width: 100%;
         gap: 25px;
     }
-
     .contactus1,
     .contactus2 {
         flex: 1 1 0;
         min-width: 0;
     }
-
     .tamaas-begirid {
         width: 90%;
     }
-
     .contactus1 {
         padding: 35px 22px 20px;
     }
-
     .contactus2 form {
         padding: 10px 20px;
     }
-
     .contact-input {
         width: 100%;
         max-width: 200px;
-        box-sizing: border-box;
+         
     }
-
     .email-konid {
         padding: 10px 25px;
     }
 }
-
 /* Tablets */
 @media (max-width: 900px) {
     .contact {
         width: 92%;
         padding: 45px 0;
     }
-
     .tamaas-begirid {
         width: 100%;
         padding: 12px 18px;
     }
-
     .tamaas-begirid svg {
         width: 55px;
         flex-shrink: 0;
@@ -3650,7 +3662,7 @@ header {
         width: 100%;
         min-width: 0;
         flex: none;
-        box-sizing: border-box;
+         
         border-radius: 18px;
     }
 
@@ -3734,7 +3746,7 @@ header {
         min-height: 30px;
         flex: 0 0 30px;
         aspect-ratio: 1 / 1;
-        box-sizing: border-box;
+         
         border-radius: 50%;
         display: inline-flex;
         align-items: center;
@@ -3774,7 +3786,7 @@ header {
         gap: 10px;
         width: 100%;
         padding: 10px 18px;
-        box-sizing: border-box;
+         
     }
 
     .input-content {
@@ -3791,14 +3803,14 @@ header {
         width: 100%;
         max-width: none;
         min-width: 0;
-        box-sizing: border-box;
+         
         margin: 10px auto;
     }
 
     .input-txt {
         width: 100%;
         max-width: 100%;
-        box-sizing: border-box;
+         
     }
 
     .input-vip {
@@ -3808,7 +3820,7 @@ header {
 
     .input-vip textarea {
         width: 100%;
-        box-sizing: border-box;
+         
     }
 
     .dokme {
@@ -4016,12 +4028,12 @@ header {
 @media (max-width: 1100px) {
     .faq-list {
         width: calc(100% - 48px);
-        box-sizing: border-box;
+         
     }
 
     .faq-container {
         width: 100%;
-        box-sizing: border-box;
+         
     }
 }
 
@@ -4101,9 +4113,7 @@ header {
     .faq-icon {
         width: 30px;
         height: 30px;
-        min-width: 30px;
-        flex: 0 0 30px;
-        object-position: center;
+        align-content: center;
     }
 
     .faq-answer {
@@ -4139,11 +4149,11 @@ header {
     ==============================================*/
 .sabteNaam {
     width: 1080px;
-    height: 300px;
-    margin: 60px auto -10px;
+    margin: 30px auto;
+    padding: 20px 10px;
     display: flex;
     overflow: hidden;
-    background: linear-gradient(120deg, #2d423d, #6a9188);
+    background: linear-gradient(120deg, #455955, #243d37);
     border-radius: 20px;
     box-shadow: 1px 0 60px rgba(0, 0, 0, .5);
     transform: scale(1);
@@ -4197,7 +4207,7 @@ header {
     text-align: right;
 }
 .button-sabtenaam-card {
-    padding-top: 85px;
+    padding-top: 65px;
 }
 .button-sabtenaam-card svg {
     width: 30px;
@@ -4219,7 +4229,7 @@ header {
     font-size: 18px;
     font-family: inherit;
     cursor: pointer;
-    margin: 15px -50px;
+    margin: 8px -50px;
     box-shadow: 0 0 30px var(--bg-d);
     z-index: 10;
     transform: scale(1);
@@ -4244,249 +4254,132 @@ header {
     transform: scale(1.02);
     transition: .15s ease;
 }
-  /* Sabte Naam Responsive Optimization */
-
-.sabteNaam {
-    width: min(1080px, calc(100% - 32px));
-    height: auto;
-    min-height: 460px;
-    box-sizing: border-box;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    padding: 25px 24px 30px;
-    gap: 0;
+@media (max-width: 1080px) {
+    .sabteNaam {
+        width: calc(100% - 46px);
+    }
 }
-
-/* آیکون بزرگ در ابتدای کارت */
-.icon-tozih {
-    order: 1;
-    display: block;
-    flex: 0 0 auto;
-
-    width: 170px !important;
-    max-width: 100%;
-    height: auto;
-
-    padding: 0;
-    margin: 0 auto 15px;
-    box-sizing: border-box;
+@media (max-width: 999px) {
+    .sabteNaam {
+        width: calc(100% - 36px);
+    }
 }
-
-/* بخش توضیحات */
-.tozihaat {
-    order: 2;
-
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-
-    display: block;
-    align-self: center;
-
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* کادر شعار تبلیغاتی */
-.neveshte {
-    display: block;
-    width: min(250px, 100%);
-    height: auto;
-    min-height: 40px;
-
-    margin: 0 auto 20px;
-    padding: 5px 9px;
-
-    box-sizing: border-box;
-}
-
-/* آیکون کوچک داخل شعار */
-.neveshte svg {
-    width: 30px;
-    max-width: 100%;
-    vertical-align: middle;
-}
-
-/* عنوان */
-.tozihaat p {
-    display: block;
-    width: 100%;
-    margin: 0 0 15px;
-
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-/* توضیحات زیر عنوان */
-.tozihaat span {
-    display: block;
-    width: 100%;
-
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-/* بخش دکمه‌ها */
-.button-sabtenaam-card {
-    order: 3;
-
-    width: 100%;
-    max-width: 530px;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-
-    padding: 25px 0 0;
-    box-sizing: border-box;
-}
-
-/* آیکون دکمه‌ها */
-.button-sabtenaam-card svg {
-    width: 30px;
-    max-width: 100%;
-    vertical-align: middle;
-}
-
-/* دکمه ثبت‌نام */
-.sabtenaamkonid {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 250px;
-
-    width: auto;
-    margin: 0;
-    box-sizing: border-box;
-
-    white-space: nowrap;
-}
-
-/* دکمه راهنما */
-.rahnama-sabtenaam {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 250px;
-
-    width: auto;
-    margin: 0;
-    box-sizing: border-box;
-
-    white-space: nowrap;
-}
-
 /* تبلت */
 @media (max-width: 768px) {
     .sabteNaam {
         width: calc(100% - 36px);
-        min-height: 440px;
+        height: auto;
         padding: 24px 20px 28px;
+        flex-direction: column;
+        align-items: center;
     }
-
     .icon-tozih {
-        width: 160px !important;
-        margin-bottom: 15px;
+        width: 190px !important;
     }
-
+    .tozihaat {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+    .neveshte {
+        align-items: center;
+        align-content: center;
+        place-items: center;
+    }
     .tozihaat p {
         font-size: 25px;
+        margin: 0 auto;
+        width: 100%;
+        text-align: center;
     }
-
+    .tozihaat span {
+        text-align: center;
+    }
     .button-sabtenaam-card {
-        max-width: 500px;
-        gap: 12px;
-        padding-top: 25px;
+        width: 70%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        padding: 0;
     }
-
     .sabtenaamkonid,
     .rahnama-sabtenaam {
         font-size: 16px;
         padding: 10px 6px;
     }
 }
-
 /* موبایل */
 @media (max-width: 480px) {
     .sabteNaam {
         width: calc(100% - 28px);
-        min-height: 420px;
-        margin: 35px auto -10px;
+        min-height: auto;
+        margin: 35px auto;
         padding: 22px 16px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
-
     .icon-tozih {
         width: 145px !important;
         margin-bottom: 14px;
     }
-
     .neveshte {
-        margin-bottom: 17px;
-        font-size: 21px;
+        font-size: 15px;
+        width: 170px;
+        margin: 0 auto 10px;
     }
-
     .tozihaat p {
         font-size: 22px;
         line-height: 1.8;
         margin-bottom: 12px;
     }
-
     .tozihaat span {
         font-size: 15px;
         line-height: 2;
     }
-
     .button-sabtenaam-card {
         width: 100%;
-        gap: 10px;
-        padding-top: 22px;
+        padding: 10px 0 0;
+        flex-direction: column;
+        align-items: center;
     }
-
     .sabtenaamkonid,
     .rahnama-sabtenaam {
         height: max-content;
         font-size: 14px;
         border-radius: 10px;
     }
-
     .button-sabtenaam-card svg {
         width: 23px;
         margin-left: 5px;
     }
 }
-
 /* موبایل‌های کوچک */
 @media (max-width: 360px) {
     .sabteNaam {
         width: calc(100% - 24px);
         padding: 20px 12px 22px;
     }
-
     .icon-tozih {
         width: 135px !important;
     }
-
     .tozihaat p {
         font-size: 20px;
     }
-
     .tozihaat span {
         font-size: 14px;
     }
-
     .button-sabtenaam-card {
         gap: 7px;
     }
-
     .sabtenaamkonid,
     .rahnama-sabtenaam {
         font-size: 12px;
         padding: 8px 4px;
     }
-
     .button-sabtenaam-card svg {
         width: 20px;
         margin-left: 3px;
@@ -4496,7 +4389,6 @@ header {
         Footer
     ===================================================*/
 footer {
-    /* background: linear-gradient(170deg, #34534a, #0c1e19); */
     background: linear-gradient(350deg, var(--gr-b), var(--gr-d));
     padding-bottom: 15px;
     border-top: 1px solid var(--gr);
@@ -4638,426 +4530,6 @@ footer {
     color: var(--gr-bg);
     transform: translateX(-7px);
     transition: all .15s ease;
-}
-  /* ==========================================
-   FOOTER - RESPONSIVE OPTIMIZATION
-========================================== */
-
-/* ساختار اصلی فوتر */
-footer {
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.footer {
-    width: 100%;
-    height: auto;
-    min-height: 300px;
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: stretch;
-    justify-content: space-around;
-    gap: 25px;
-
-    padding: 30px 24px;
-}
-
-/* ==========================================
-   LOGO INTRO
-========================================== */
-
-.logo-intro {
-    width: auto;
-    flex: 0 1 30%;
-    min-width: 0;
-    height: auto;
-    box-sizing: border-box;
-}
-
-.logo-intro-img {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-.logo-intro h2,
-.logo-intro p {
-    overflow-wrap: anywhere;
-}
-
-/* شبکه‌های اجتماعی */
-.social-icon {
-    width: 100%;
-    max-width: 320px;
-    flex-wrap: wrap;
-    gap: 15px;
-    box-sizing: border-box;
-}
-
-.social-link {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    min-height: 40px;
-    flex: 0 0 40px;
-    box-sizing: border-box;
-}
-
-.social-link svg {
-    max-width: 100%;
-}
-
-/* ==========================================
-   MAP AND ADDRESS
-========================================== */
-
-.services-footer {
-    width: auto;
-    flex: 0 1 30%;
-    min-width: 0;
-    height: auto;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-.maps {
-    width: min(200px, 100%);
-    aspect-ratio: 1 / 1;
-    box-sizing: border-box;
-}
-
-.maps iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-.services-footer p {
-    width: 100%;
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-/* ==========================================
-   EXPLORE
-========================================== */
-
-.nav-explore {
-    width: auto;
-    flex: 0 1 40%;
-    min-width: 0;
-    height: auto;
-    box-sizing: border-box;
-}
-
-.links-footer {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    box-sizing: border-box;
-}
-
-.links-footer h3 {
-    overflow-wrap: anywhere;
-}
-
-.links-footer a {
-    width: fit-content;
-    max-width: 100%;
-    left: auto;
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-/* ==========================================
-   COPYRIGHT
-========================================== */
-
-.copyright {
-    width: min(1080px, calc(100% - 48px));
-    min-height: 20px;
-    height: auto;
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.copyright p,
-.copyright span {
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-/* ==========================================
-   TABLET
-========================================== */
-
-@media (max-width: 900px) {
-
-    .footer {
-        gap: 18px;
-        padding: 28px 20px;
-    }
-
-    .logo-intro {
-        flex-basis: 32%;
-    }
-
-    .services-footer {
-        flex-basis: 28%;
-    }
-
-    .nav-explore {
-        flex-basis: 40%;
-    }
-
-    .social-icon {
-        gap: 10px;
-    }
-
-    .social-link {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-        min-height: 36px;
-        flex-basis: 36px;
-    }
-
-    .maps {
-        width: min(180px, 100%);
-    }
-
-    .links-footer {
-        padding: 8px;
-    }
-
-    .links-footer a {
-        font-size: 12px;
-    }
-
-    .copyright {
-        width: calc(100% - 40px);
-    }
-
-}
-
-/* ==========================================
-   SMALL TABLET
-========================================== */
-
-@media (max-width: 700px) {
-
-    .footer {
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-        padding: 35px 20px;
-    }
-
-    .logo-intro,
-    .services-footer,
-    .nav-explore {
-        width: 100%;
-        max-width: 500px;
-        flex: 0 1 auto;
-        min-width: 0;
-        height: auto;
-    }
-
-    .logo-intro {
-        text-align: center;
-    }
-
-    .logo-intro-img {
-        display: block;
-        margin: 14px auto;
-    }
-
-    .social-icon {
-        justify-content: center;
-        margin: 15px auto;
-    }
-
-    .services-footer {
-        text-align: center;
-    }
-
-    .maps {
-        width: min(200px, 100%);
-        margin: 15px auto;
-    }
-
-    .services-footer p {
-        font-size: 11px;
-        line-height: 2;
-    }
-
-    .nav-explore {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 15px;
-        direction: ltr;
-    }
-
-    .links-footer {
-        flex: 1 1 140px;
-        width: auto;
-        max-width: 220px;
-        padding: 10px;
-    }
-
-    .links-footer a {
-        left: auto;
-        width: fit-content;
-        max-width: 100%;
-    }
-
-    .copyright {
-        width: calc(100% - 36px);
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-        gap: 0;
-        padding: 8px 0;
-    }
-
-    .copyright p,
-    .copyright span {
-        margin: 0;
-        padding: 6px 10px;
-        font-size: 12px;
-    }
-
-}
-
-/* ==========================================
-   MOBILE
-========================================== */
-
-@media (max-width: 480px) {
-
-    .footer {
-        padding: 30px 16px;
-        gap: 28px;
-    }
-
-    .logo-intro h2 {
-        font-size: 20px;
-    }
-
-    .logo-intro p {
-        font-size: 13px;
-        line-height: 1.9;
-    }
-
-    .logo-intro-img {
-        width: 80px;
-    }
-
-    .social-icon {
-        gap: 12px;
-        max-width: 280px;
-    }
-
-    .social-link {
-        width: 38px;
-        height: 38px;
-        min-width: 38px;
-        min-height: 38px;
-        flex-basis: 38px;
-        padding: 7px;
-    }
-
-    .services-footer p {
-        font-size: 10px;
-        line-height: 2;
-        padding: 5px 0;
-    }
-
-    .nav-explore {
-        gap: 8px;
-    }
-
-    .links-footer {
-        flex-basis: 130px;
-        padding: 8px;
-    }
-
-    .links-footer h3 {
-        font-size: 16px;
-        text-align: left;
-    }
-
-    .links-footer a {
-        font-size: 12px;
-        line-height: 32px;
-    }
-
-    .copyright {
-        width: calc(100% - 28px);
-        padding: 8px 0;
-    }
-
-    .copyright p,
-    .copyright span {
-        font-size: 11px;
-        padding: 5px 8px;
-        line-height: 1.9;
-    }
-
-}
-
-/* ==========================================
-   SMALL MOBILE
-========================================== */
-
-@media (max-width: 360px) {
-
-    .footer {
-        padding: 26px 12px;
-        gap: 24px;
-    }
-
-    .social-icon {
-        gap: 9px;
-    }
-
-    .nav-explore {
-        gap: 5px;
-    }
-
-    .links-footer {
-        flex-basis: 120px;
-        padding: 6px;
-    }
-
-    .links-footer h3 {
-        font-size: 15px;
-    }
-
-    .links-footer a {
-        font-size: 11px;
-        line-height: 30px;
-    }
-
-    .copyright {
-        width: calc(100% - 24px);
-    }
-
-    .copyright p,
-    .copyright span {
-        font-size: 10px;
-        padding: 5px 6px;
-    }
-
 }
 /*  =================================
         Copyright notice
@@ -5237,11 +4709,11 @@ footer {
     border-radius: 15px;
     border: 1px solid var(--gr-bg);
     overflow: hidden;
-    margin: 20px auto;
+    margin: 5px auto !important;
     box-shadow: none;
     transform: translateY(0);
     transition: all .2s ease;
-    padding: 5px 20px;
+    padding: 5px 20px !important;
 }
 .senf-select summary>svg {
     width: 30px;
@@ -5483,7 +4955,7 @@ footer {
     align-items: center;
     justify-content: center;
 
-    box-sizing: border-box;
+     
     padding: 25px 30px;
     gap: 40px;
 }
@@ -5495,7 +4967,7 @@ footer {
 
     flex: 0 1 400px;
     min-width: 0;
-    box-sizing: border-box;
+     
 }
 
 .img-banner img {
@@ -5516,14 +4988,14 @@ footer {
     align-items: center;
     justify-content: center;
 
-    box-sizing: border-box;
+     
 }
 
 .txt-panel-banner span,
 .txt-panel-banner h1,
 .txt-panel-banner p {
     max-width: 100%;
-    box-sizing: border-box;
+     
     overflow-wrap: anywhere;
 }
 
@@ -5540,225 +5012,6 @@ footer {
     margin: 10px auto;
     line-height: 2;
 }
-
-/* انیمیشن‌ها: زیر متن و خارج از absolute */
-
-#book-animation,
-#load-animation {
-    position: static !important;
-
-    display: block;
-    width: 130px;
-    height: auto;
-    aspect-ratio: 1 / 1;
-
-    flex: 0 0 auto;
-    margin: 12px auto 0;
-
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-
-    z-index: auto;
-    transform: none;
-    box-sizing: border-box;
-}
-
-/* ==========================================
-   2. FACEBOOK ADVERTISEMENT
-========================================== */
-
-.ad-tabligh {
-    width: min(1080px, calc(100% - 32px));
-    max-width: 100%;
-    height: auto;
-    min-height: 150px;
-
-    margin: 30px auto;
-    padding: 25px 30px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    box-sizing: border-box;
-}
-
-/* متن تبلیغاتی */
-
-.content-banner {
-    order: 1;
-
-    width: 100%;
-    height: auto;
-    max-width: 100%;
-
-    padding: 0;
-    box-sizing: border-box;
-
-    display: block;
-    text-align: center;
-}
-
-.content-banner h1 {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-
-    margin: 0 auto 12px;
-    font-size: 30px;
-    text-align: center;
-
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-.content-banner span {
-    display: block;
-    width: 100%;
-
-    font-size: 15px;
-    line-height: 2.2;
-
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-/* لوگوی فیسبوک */
-
-.animation-banner {
-    order: 2;
-
-    width: 100%;
-    height: auto;
-
-    padding: 0;
-    box-sizing: border-box;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#facebook-animation {
-    position: static;
-
-    display: block;
-    width: 100px;
-    height: auto;
-    aspect-ratio: 1 / 1;
-
-    margin: 0 auto;
-    max-width: 100%;
-}
-
-/* ==========================================
-   3. MAIN SHIFT CONTAINER
-========================================== */
-
-.sonoof {
-    width: min(1080px, calc(100% - 32px));
-    max-width: 100%;
-
-    margin: 10px auto 30px;
-    box-sizing: border-box;
-}
-
-/* انتخاب شیفت */
-
-.senf-select.shift {
-    width: 100%;
-    max-width: 100%;
-
-    margin: 20px auto;
-    box-sizing: border-box;
-}
-
-/* عنوان انتخاب شیفت */
-
-.senf-select.shift > summary {
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
-/* ==========================================
-   4. INNER CLASS SELECTION
-========================================== */
-
-/* جزئیات داخلی انتخاب شیفت */
-
-.senf-select.shift .senf-select {
-    width: 100%;
-    max-width: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    box-sizing: border-box;
-}
-
-/* عنوان انتخاب صنف */
-
-.senf-select.shift .senf-select > summary {
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-}
-
-/* ==========================================
-   5. INNER DETAILS / PLAN
-========================================== */
-
-.senf-select.shift .senf-plan {
-    width: 100%;
-    max-width: 100%;
-
-    margin: 8px 0;
-    padding: 0;
-
-    box-sizing: border-box;
-}
-
-/* تمام ظرف‌های جدول */
-
-.senf-select.shift .w-plan,
-.senf-select.shift .plan-container,
-.senf-select.shift .exam-container,
-.senf-select.shift .exam-schedule {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-
-    margin: 0;
-    box-sizing: border-box;
-}
-
-/* ==========================================
-   6. WEEKLY PLAN TABLE
-========================================== */
-
-.senf-select.shift .plan-jadval {
-    width: 100%;
-    max-width: 100%;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    -webkit-overflow-scrolling: touch;
-    box-sizing: border-box;
-}
-
-.senf-select.shift .plan-jadval table {
-    width: 100%;
-    min-width: 850px;
-
-    border-collapse: collapse;
-}
-
 /* ==========================================
    7. EXAM TABLE
 ========================================== */
@@ -5771,7 +5024,7 @@ footer {
     overflow-y: hidden;
 
     -webkit-overflow-scrolling: touch;
-    box-sizing: border-box;
+     
 }
 
 .senf-select.shift .exam-table {
@@ -5791,7 +5044,7 @@ footer {
     min-width: 0;
 
     margin: 0 auto;
-    box-sizing: border-box;
+     
 }
 
 /* ==================================================
@@ -6447,7 +5700,7 @@ footer {
 /* جلوگیری از بیرون‌زدگی محتوای داخلی */
 .inner-page,
 .inner-page * {
-    box-sizing: border-box;
+     
 }
 
 .page-hero-inner,
@@ -7076,7 +6329,7 @@ hr {
     width: min(1080px, calc(100% - 32px));
     max-width: 100%;
     min-width: 0;
-    box-sizing: border-box;
+     
     gap: 12px;
 }
 
@@ -7115,7 +6368,7 @@ hr {
     min-height: 20px;
     height: auto;
     margin: 0 auto 5px;
-    box-sizing: border-box;
+     
     flex-wrap: wrap;
 }
 
@@ -7224,103 +6477,31 @@ hr {
     .news-title h1 {
         font-size: 19px;
     }
-
     .news-channel .social-link-news {
         flex-basis: 36px;
         width: 36px;
         height: 36px;
     }
-
     .copyright {
         width: calc(100% - 20px);
     }
-}
-/* =========================================
-   1. Reviews - Block Layout
-========================================= */
-
-.rates {
-    display: block;
-    width: 100%;
-}
-
-.rate-container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    width: min(1080px, calc(100% - 32px));
-    max-width: 1080px;
-    margin: 30px auto;
-}
-
-.rate,
-.rate-vip {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    box-sizing: border-box;
-}
-
-.rate-vip {
-    display: block;
-    margin: 0;
-    width: 100%;
-    max-width: 100%;
-}
-
-.rate-txt {
-    height: auto;
-    line-height: 2;
-    overflow-wrap: anywhere;
-}
-
-.rate-txt blockquote {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
-.rate-info {
-    align-items: center;
-}
-
-.rate-information {
-    min-width: 0;
-}
-
-/* عنوان نظرات و امتیازات */
-.rates > .cheraNasleNaw {
-    display: block;
-    width: fit-content;
-    max-width: calc(100% - 32px);
-    margin: 0 auto 30px;
-    text-align: center;
-}
-
-.rates > .cheraNasleNaw span {
-    display: inline-block;
-    max-width: 100%;
-    line-height: 1.8;
 }
 
 /* =========================================
    2. About - Share Button
 ========================================= */
-
 .aboutKeys {
     width: min(950px, calc(100% - 32px));
     max-width: 100%;
     flex-wrap: wrap;
-    box-sizing: border-box;
+     
 }
-
 .aboutKeys > a {
     flex: 1 1 220px;
     min-width: 0;
     display: flex;
     justify-content: center;
 }
-
 .aboutKeys button {
     width: 100%;
     max-width: 270px;
@@ -7329,34 +6510,27 @@ hr {
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.8;
-    box-sizing: border-box;
+     
 }
-
 /* =========================================
    3. Achievement Images - Before / After
 ========================================= */
-
 .aksha-qatar {
     position: relative;
 }
-
 .aksha-qatar::before,
 .aksha-qatar::after {
     top: 0;
     bottom: 0;
     height: 100%;
 }
-
 .aksha-item {
     height: 100%;
 }
-
 /* =========================================
    4. Responsive Adjustments
 ========================================= */
-
 @media (max-width: 768px) {
-
     .rate-container {
         display: flex;
         flex-direction: column;
@@ -7364,7 +6538,6 @@ hr {
         width: calc(100% - 30px);
         margin: 22px auto;
     }
-
     .rate,
     .rate-vip {
         display: block;
@@ -7372,37 +6545,30 @@ hr {
         max-width: 100%;
         padding: 10px 0;
     }
-
     .rate-txt {
         padding: 18px 25px;
         font-size: 14px;
     }
-
     .stars {
         padding: 5px 20px;
         gap: 12px;
     }
-
     .rate-info {
         padding: 10px 20px;
         gap: 14px;
     }
-
     .rates > .cheraNasleNaw {
         max-width: calc(100% - 30px);
         margin-bottom: 25px;
     }
-
     .aboutKeys {
         width: calc(100% - 32px);
         gap: 12px;
         margin: 45px auto 0;
     }
-
     .aboutKeys > a {
         flex: 1 1 220px;
     }
-
     .aboutKeys button {
         top: 0;
         max-width: 100%;
@@ -7410,42 +6576,33 @@ hr {
         padding: 10px 12px;
     }
 }
-
 @media (max-width: 480px) {
-
     .rate-container {
         width: calc(100% - 24px);
     }
-
     .rate-txt {
         padding: 15px 17px;
         font-size: 13px;
         line-height: 2.1;
     }
-
     .stars {
         justify-content: flex-start;
         padding: 5px 15px;
     }
-
     .star {
         width: auto;
         max-width: 100%;
     }
-
     .rate-info {
         padding: 10px 15px;
     }
-
     .rates > .cheraNasleNaw {
         max-width: calc(100% - 24px);
         padding: 8px 16px;
     }
-
     .rates > .cheraNasleNaw span {
         font-size: 14px;
     }
-
     .aboutKeys {
         width: calc(100% - 28px);
         flex-direction: column;
@@ -7453,12 +6610,10 @@ hr {
         gap: 12px;
         margin: 35px auto 0;
     }
-
     .aboutKeys > a {
         width: 100%;
         flex: 1 1 auto;
     }
-
     .aboutKeys button {
         width: 100%;
         max-width: 100%;
@@ -7468,173 +6623,218 @@ hr {
 /* =========================================
    NEWS CMS — METADATA & CARDS
 ========================================= */
-
 .naslenaw-home .news-metadata {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 7px;
-
     min-width: 0;
     margin-bottom: 12px;
 }
-
 .naslenaw-home .news-metadata time {
     color: var(--nn-muted);
     font-size: 12px;
     white-space: nowrap;
 }
-
 .naslenaw-home .news-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     max-width: 100%;
     padding: 4px 9px;
-
     border-radius: 7px;
-
     background: var(--gr);
     color: #fff;
-
     font-size: 10px;
     font-weight: 650;
-
     white-space: nowrap;
 }
-
 .naslenaw-home .news-txt {
     min-width: 0;
     flex: 1;
 }
-
 .naslenaw-home .news-txt h2 {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-
     overflow: hidden;
-
     margin-bottom: 8px;
-
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
-
 .naslenaw-home .news-txt p {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-
     overflow: hidden;
-
     min-height: 0;
     margin: 0;
-
     line-height: 1.9;
     overflow-wrap: anywhere;
 }
-
 .naslenaw-home .news-a[aria-disabled="true"] {
     opacity: .45;
     pointer-events: none;
 }
-
 /* Mobile */
-
 @media (max-width: 600px) {
-
     .naslenaw-home .news-metadata {
         gap: 6px;
     }
-
     .naslenaw-home .news-badge {
         padding: 4px 7px;
         font-size: 9px;
     }
-
     .naslenaw-home .news-metadata time {
         font-size: 11px;
     }
-
 }
-/* =========================================
-   NEWS METADATA & BADGES
-========================================= */
 
-.news-metadata {
+/* Responsive footer layout */
+footer {
+    padding: 0 16px 15px;
+}
+
+footer > .footer {
+    width: min(1080px, 100%);
+    height: auto;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 30px 0;
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 10px;
-    direction: rtl;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
 }
 
-.news-metadata time {
-    color: var(--tx-sec);
-    font-size: 12px;
-    white-space: nowrap;
+footer > .footer > .logo-intro,
+footer > .footer > .services-footer,
+footer > .footer > .nav-explore {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
 }
 
-.news-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 3px 9px;
-
-    border: 1px solid var(--gr);
-    border-radius: 6px;
-
-    background: transparent;
-    color: var(--gr);
-
-    font-size: 10px;
-    font-weight: 600;
-    white-space: nowrap;
+footer > .footer > .logo-intro {
+    flex: 1 1 0;
 }
 
-.news-txt h2 {
-    color: var(--bg-d);
-    font-size: 17px;
-    line-height: 1.7;
-    padding-top: 5px;
+footer > .footer > .services-footer {
+    flex: 1 1 0;
 }
 
-.news-txt p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-
-    overflow: hidden;
-    overflow-wrap: anywhere;
-
-    color: var(--bg-d);
-    font-size: 14px;
-    line-height: 1.8;
+footer .maps {
+    width: min(200px, 100%);
 }
 
-@media (max-width: 576px) {
-    .news-metadata {
-        gap: 5px;
+footer .maps iframe {
+    display: block;
+}
+
+footer > .footer > .nav-explore {
+    flex: 1.2 1 0;
+}
+
+footer .links-footer {
+    min-width: 0;
+}
+
+footer .links-footer a {
+    width: auto;
+    left: auto;
+}
+
+footer > .copyright {
+    width: min(1080px, 100%);
+}
+
+@media (max-width: 760px) {
+    footer > .footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 26px;
+        padding: 28px 0;
     }
 
-    .news-metadata time {
+    footer > .footer > .logo-intro,
+    footer > .footer > .services-footer,
+    footer > .footer > .nav-explore {
+        width: 100%;
+        flex: none;
+    }
+
+    footer .logo-intro {
+        text-align: center;
+    }
+
+    footer .services-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    footer .maps {
+        width: min(240px, 100%);
+    }
+
+    footer .nav-explore {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    footer .links-footer {
+        flex: 1 1 0;
+        text-align: center;
+        padding: 8px;
+    }
+
+    footer .links-footer a {
+        text-align: center;
+        line-height: 2.2;
+    }
+
+    footer > .copyright {
+        width: 100%;
+        height: auto;
+        justify-content: center;
+        text-align: center;
+        gap: 4px 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    footer {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    footer > .footer {
+        gap: 22px;
+    }
+
+    footer .nav-explore {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+    }
+
+    footer .links-footer {
+        width: 100%;
+        flex: none;
+    }
+
+    footer > .copyright {
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 0;
+    }
+
+    footer > .copyright p,
+    footer > .copyright span {
+        width: 100%;
+        padding: 4px 6px;
         font-size: 11px;
-    }
-
-    .news-badge {
-        font-size: 9px;
-        padding: 3px 7px;
-    }
-
-    .news-txt h2 {
-        font-size: 15px;
-    }
-
-    .news-txt p {
-        font-size: 12px;
+        line-height: 1.9;
     }
 }

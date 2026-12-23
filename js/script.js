@@ -1053,3 +1053,5 @@ if (shareBtn) {
         }
     });
 }
+// =================== Copyright notice year
+document.getElementById("year").textContent() = new Date().getFullYear();

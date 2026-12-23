@@ -144,6 +144,9 @@
             <a class="secondary" href="./index.html">رفتن به صفحه اصلی</a>
         </div>
     </main>
-    <footer>© ۱۴۰۵ <strong>لیسه عالی نسل نو</strong> | دانش، فرهنگ، آینده</footer>
+    <footer>© <span id="year">2026</span> <strong>لیسه عالی نسل نو</strong> | دانش، فرهنگ، آینده</footer>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
